@@ -55,7 +55,7 @@ def main() -> int: # volgorde path check checken
             entry=config.entry,
             exit_=config.exit_, # pas exit aan
             perfect=config.perfect,
-            #seed=config.seed
+            seed=config.seed
         )
     except ValueError as e:  # raised by the validation in __init__
         print(f"Error: {e}", file=sys.stderr)
@@ -71,7 +71,7 @@ def main() -> int: # volgorde path check checken
         write_output(grid, config.entry, config.exit_, config.output_file, path)
         run_menu(maze, config.output_file, path)
     except OSError as e:
-        print(f"Error: can't write ouput file: {e}", file=sys.stderr)
+        print(f"Error: can't write output file: {e}", file=sys.stderr)
         return 1
 
     return 0

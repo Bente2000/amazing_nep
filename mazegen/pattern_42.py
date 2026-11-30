@@ -2,6 +2,7 @@
 """
 
 from .grid import Position
+import sys
 
 PATTERN_42 = (
     "X.X.XXX",
@@ -47,7 +48,8 @@ def create_42(width: int, height: int, entry: Position,
     if (start_x < 1 or start_y < 1
             or start_x + pat_w > width - 1
             or start_y + pat_h > height - 1):
-        print("Error: maze too small for the '42' pattern, skipping it.")
+        print("Error: maze too small for the '42' pattern, skipping it.",
+              file=sys.stderr)
         return set()
 
     X_cells = {
@@ -58,7 +60,8 @@ def create_42(width: int, height: int, entry: Position,
     } # cells is een set van tuples (coordinaten)
 
     if entry in X_cells or exit_ in X_cells:
-        print("Error: entry or exit is inside the '42', skipping it.")
+        print("Error: entry or exit is inside the '42', skipping it.",
+              file=sys.stderr)
         return set()
 
     return X_cells

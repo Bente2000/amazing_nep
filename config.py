@@ -17,7 +17,7 @@ class Config:
         Height of the maze.
     entry : tuple[int, int]
         Entry coordinates of the maze.
-    _exit : tuple[int, int]
+    exit_ : tuple[int, int]
         Exit coordinates of the maze.
     output_file : str
         Stores the shortest found path in hexadecimals.
@@ -115,7 +115,7 @@ def read_config(config_path: str) -> dict[str, str]: # returns raw file as dict
                 value = value.strip()
                 if not seperator or not key or not value:
                     raise ConfigError(f"line {line_number}: expected KEY=VALUE"
-                                      f", got '{line}")
+                                      f", got '{line}'")
                 if key in maze_data:
                     raise ConfigError(f"line {line_number}: duplicate '{key}'")
                 maze_data[key] = value # loop through file to add to dict

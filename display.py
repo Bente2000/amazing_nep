@@ -62,7 +62,7 @@ def cell_content(maze: MazeGenerator, x: int, y: int, # was eerst _prive ?
     y : int
         The current y-value.
     path_cells : set[Position]
-        All the coordinates that make up the 42 pattern.
+        All the coordinates that make up the path.
 
     Returns
     -------
@@ -234,10 +234,10 @@ def run_menu(maze: MazeGenerator, output_file: str, path: list[Position] | None)
 
         try:
             choice = input("\nChoose an option (1, 2, 3 or 4): ").strip()
-        except (KeyboardInterrupt): # voor ^D
+        except (KeyboardInterrupt): # voor ^C
             print("\n")
             return
-        except (EOFError): # voor ^C
+        except (EOFError): # voor ^D
             print("\n")
             return
         if choice == "1":

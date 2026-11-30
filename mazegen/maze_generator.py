@@ -3,7 +3,7 @@
 
 import random
 from typing import Any
-from .grid import Cell, Grid, create_grid
+from .grid import Grid, create_grid
 from .pacman_maze import make_pacman_maze
 from .pattern_42 import create_42
 from .perfect_maze import carve_perfect_maze

@@ -1,7 +1,7 @@
 """Check whether the values in the config file are of the right type.
 """
 
-class ConfigError(Exception):
+class ConfigError (Exception):
     """Error class that is used to label config errors as such.
 
     Parameters

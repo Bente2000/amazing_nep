@@ -26,7 +26,7 @@ DIRECTION = {
 """
 
 def write_output(grid: Grid, entry: Position, exit_: Position, filename: str,
-                 path: list[tuple[int, int]] | None) -> None:
+                 path: list[Position] | None) -> None:
     """Write the maze, entry, exit and shortest path to the file.
 
     Parameters
@@ -86,7 +86,7 @@ def cell_to_hex(walls: dict[str, bool]) -> str:
     return format(value, "x") # convert naar lowercase hexadecimal = b
 
 
-def path_as_directions(path: list[tuple[Position]]) -> str:
+def path_as_directions(path: list[Position]) -> str:
     """Convert the path as a list of coordinates to directions as a string.
 
     Calculate the directions by comparing the coordinates of 2 cells:

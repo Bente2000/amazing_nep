@@ -16,8 +16,21 @@ DIRECTIONS = {
 
 
 def solve(grid: Grid, entry: Position, exit_: Position) -> list[Position] | None:
-    """Return the shortest path from entry to exit, or None if none exists."""
-    """
+    """Find the shortest path by looking at the f-values of cells.
+
+    The f-value is:
+        the g-value (amount of cells already traveled) +
+        the h-value (amount of cells to the exit, ignoring the walls)
+
+    Move through the maze by jumping to the cell with the lowest f-value.
+    Add the f-values of the neighbours of this cell to a list that keeps track
+    of cells and their f-values.
+    Every time you jump to the cell with the lowest f-value, remove this new
+    current cell from the list, like this .
+
+    Another list with the g-values is made as well.
+    We need to keep track of the g-values to calculate the f-values.
+
 
     Parameters
     ----------
@@ -40,20 +53,27 @@ def solve(grid: Grid, entry: Position, exit_: Position) -> list[Position] | None
     width = len(grid[0])
 
     def heuristic(position: Position) -> int:
-        """Manhattan distance to the exit (expected remaining cost)."""
-        """
+        """Calculate the Manhattan distance (h-value) of a cell.
+
+        The h-value is the expected remaining distance to the exit.
+        This is the amount of cells of the shortest path to the exit when there
+        wouldn't be any walls.
+
         Parameters
         ----------
         position : Position
             tuple[int, int]
+            The coordinates of the current cell.
 
         Returns
         -------
         int
+            The h-value of the current cell.
         """
         return (abs(position[0]) - abs(exit_[0])) + (abs(position[1]) -
                 abs(exit_[1]))
 
+    # rename, f-values?
     open_list: list[tuple[int, Position]] = [] # list[(f-waarde, (x,y)]
     heapq.heappush(open_list, (heuristic(entry), entry)) # g=0, dus h + 0 = f
     g_values: dict[Position, int] = {entry: 0}

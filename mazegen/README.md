@@ -36,8 +36,3 @@ print(maze.solve())
 - `maze.solve()` returns the shortest path as a list of `(x, y)` from entry to exit
   (or `None`).
 - `maze.pattern_cells` is the set of cells forming the "42".
-
-## License
-
-- we added a MIT license, so anyone may use, copy, modify or distribute the code
-as long as they keep notice of copyright

@@ -2,6 +2,14 @@
 
 Reusable maze generator and solver.
 
+Recursive backtracking waarom?
+Eerst perfect maze, pop alle cellen 1x
+
+A* waarom? heel efficient
+
+Buitenste readme:
+output display 
+
 ## Basic example
 
 ```python

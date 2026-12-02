@@ -26,16 +26,19 @@ def solve(grid: Grid, entry: Position, exit_: Position) -> list[Position] | None
     Add the f-values of the neighbours of this cell to a list that keeps track
     of cells and their f-values.
     Every time you jump to the cell with the lowest f-value, remove this new
-    current cell from the list, like this .
+    current cell from the list, we don't need to go back there as we already
+    added the f-values of it's neighbours.
 
-    Another list with the g-values is made as well.
-    We need to keep track of the g-values to calculate the f-values.
+    A dict with cell positions and their g-values is made.
+    It keeps track of the g-values to calculate the f-values.
 
+    By tracking where each cell came from, we create a dict of the path.
 
     Parameters
     ----------
     grid : Grid
         list[list[dict[str, Any]]]
+        Needed to check which cells we can enter and what their positions are.
 
     entry : Position
         tuple[int, int]
@@ -103,7 +106,8 @@ def solve(grid: Grid, entry: Position, exit_: Position) -> list[Position] | None
             tentative_g = g_values[current] + 1 # nieuwe g waarde = altijd +1
             if neighbour not in g_values or tentative_g < g_values[neighbour]:
     # check zijn we hier al geweest? welke g waarde was het laagst?
-                g_values[neighbour] = tentative_g
+    # als neighbour nog niet bezocht if of deze g-waarde is lager dan de vorige
+                g_values[neighbour] = tentative_g #zet g-waarde bij neighbour
                 came_from[neighbour] = current # houdt path bij
                 f_value = tentative_g + heuristic(neighbour)
                 heapq.heappush(open_list, (f_value, neighbour)) # zet f waarde in lijst met coordinaat

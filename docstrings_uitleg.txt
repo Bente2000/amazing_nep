@@ -17,6 +17,62 @@ NUMPY stijl:
 14	References	        Optional							Citations backing the Notes section
 15	Examples	        Strongly encouraged	                Runnable doctest-style usage
 
+imports:
+	Imports should usually be on separate lines:
+	# Correct:
+	import os
+	import sys
+	# Wrong:
+	import sys, os
+	It’s okay to say this though:
+	
+	# Correct:
+	from subprocess import Popen, PIPE
+	Imports are always put at the top of the file, just after any module comments and docstrings, and before module globals and constants.
+	Imports should be grouped in the following order:
+	
+	Standard library imports.
+	Related third party imports.
+	Local application/library specific imports.
+	You should put a blank line between each group of imports.
+	
+	Absolute imports are recommended, as they are usually more readable and tend to be better behaved (or at least give better error messages) if the import system is incorrectly configured (such as when a directory inside a package ends up on sys.path):
+	import mypkg.sibling
+	from mypkg import sibling
+	from mypkg.sibling import example
+	However, explicit relative imports are an acceptable alternative to absolute imports, especially when dealing with complex package layouts where using absolute imports would be unnecessarily verbose:
+	
+	from . import sibling
+	from .sibling import example
+	Standard library code should avoid complex package layouts and always use absolute imports.
+
+
+Examples:
+doctest is a module you can import that runs all your docstring tests
+and checks whether the output matches the example output you wrote down:
+
+	def to_direction(dir: int) -> str:
+	    """translate a direction number into its corresponding compass direction
+	    Examples
+	    --------
+	
+	    >>> to_direction(0)
+	    "north"
+	    >>> to_direction(1)
+	    "south"
+	
+	    """
+	
+	    match dir:
+	        case 0:
+	            return "north"
+	        case 1:
+	            return "south"
+	        case 2:
+	            return "east"
+	        case 3:
+	            return "west"
+
 
 DOCSTRINGS:
 - A docstring is a string literal that occurs as the first statement in a module,

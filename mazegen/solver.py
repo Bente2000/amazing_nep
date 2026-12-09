@@ -1,6 +1,7 @@
 """Find the shortest path by using the A* search algorithm.
 """
 
+
 import heapq
 from .grid import Grid, Position
 
@@ -18,40 +19,47 @@ DIRECTIONS = {
 def solve(grid: Grid, entry: Position, exit_: Position) -> list[Position] | None:
     """Find the shortest path by looking at the f-values of cells.
 
-    The f-value is:
-        the g-value (amount of cells already traveled) +
-        the h-value (amount of cells to the exit, ignoring the walls)
-
-    Move through the maze by jumping to the cell with the lowest f-value.
-    Add the f-values of the neighbours of this cell to a list that keeps track
-    of cells and their f-values.
-    Every time you jump to the cell with the lowest f-value, remove this new
-    current cell from the list, we don't need to go back there as we already
-    added the f-values of it's neighbours.
-
-    A dict with cell positions and their g-values is made.
-    It keeps track of the g-values to calculate the f-values.
-
-    By tracking where each cell came from, we create a dict of the path.
-
     Parameters
     ----------
     grid : Grid
         list[list[dict[str, Any]]]
-        Needed to check which cells we can enter and what their positions are.
+        Needed to gather positions and wall information of cells.
 
     entry : Position
         tuple[int, int]
+        The starting position of the maze.
 
     exit_ : Position
         tuple[int, int]
+        THe final destination of the maze.
 
     Returns
     -------
     list[Position] | None
         list[tuple[int, int]] | None
         The shortest path (in coordinates) or None if no path is found.
+
+    Notes
+    -----
+    The f-value is:
+        the g-value (amount of cells already traveled) +
+        the h-value (amount of cells to the exit, ignoring the walls)
+
+    Move through the maze by jumping to the cell with the lowest f-value.
+    This ensures that when we find a solution, it will be the shortest one.
+    Add the f-values of the neighbours of this cell to a list that keeps track
+    of cells and their f-values.
+    Every time you jump to the cell with the lowest f-value, remove this new
+    current cell from the list, we don't need to go back there as we already
+    added the f-values of its neighbours.
+
+    A dict with cell positions and their g-values is made.
+    It keeps track of the g-values to calculate the f-values.
+
+    We keep track of the path by creating a dict that stores where each cell
+    came from.
     """
+
     height = len(grid)
     width = len(grid[0])
 

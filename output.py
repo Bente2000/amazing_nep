@@ -42,13 +42,13 @@ def write_output(grid: Grid, entry: Position, exit_: Position, filename: str,
         The coordinates of the exit of the maze.
     filename : str
         The name of the output file.
-    path : list[tuple[int, int]] | None
+    path : list[tuple[int, int]] or None
         Convert the path from coordinates to directions.
 
     Raises
     ------
     OSError
-        If the ouput file can't be written to.
+        If the output file can't be written to.
     """
 
     lines = []
@@ -89,13 +89,14 @@ def cell_to_hex(walls: dict[str, bool]) -> str:
 def path_as_directions(path: list[Position]) -> str:
     """Convert the path as a list of coordinates to directions as a string.
 
-    Calculate the directions by comparing the coordinates of 2 cells:
+    Calculate the directions by comparing the coordinates of two cells:
     (the current cell) - (the cell that came before) = step,
     where step is the direction that this comparison respresents.
 
     Parameters
     ----------
     path : list[tuple[Position]]
+        list[tuple[int, int]]
         The path to convert.
 
     Returns

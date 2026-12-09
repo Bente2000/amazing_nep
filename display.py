@@ -67,9 +67,9 @@ def cell_content(maze: MazeGenerator, x: int, y: int, # was eerst _prive ?
     Returns
     -------
     str
-        The 3 characters that form the content of the current cell, as well as
+        The three characters that form the content of the current cell, as well as
         possible colour codes.
-        Regular cells just contain 3 spaces.
+        Regular cells just contain three spaces.
     """
     if (x, y) == maze.entry:
         return f"{ENTRY_COLOUR} S {RESET}"
@@ -128,7 +128,7 @@ def render_ascii(maze: MazeGenerator,                # andere versie
     ----------
     maze : MazeGenerator
         Convert walls, entry, exit, path and pattern to a printable string.
-    path : list[Position] | None
+    path : list[Position] or None
         The shortest path or None if no path was found.
     wall_colour : str
         The first print of the maze is set to be bright white (index 0).
@@ -214,7 +214,7 @@ def run_menu(maze: MazeGenerator, output_file: str, path: list[Position] | None)
         Used for showing and changing the maze.
     output_file : str
         The file that contains the shortest path as a string of directions.
-    path : list[Position] | None
+    path : list[Position] or None
         The shortest path as a list of coordinates, None if no path is found.
     """
     show_path = False

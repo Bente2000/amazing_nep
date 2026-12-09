@@ -1,4 +1,4 @@
-"""Creates a maze with only one solution (perfect maze).
+"""Create a maze with only one solution (perfect maze).
 """
 
 import random

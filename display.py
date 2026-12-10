@@ -82,43 +82,6 @@ def cell_content(maze: MazeGenerator, x: int, y: int, # was eerst _prive ?
     return "   "
 
 
-#def render_ascii(maze: MazeGenerator,
-#                 path: list[Position] | None = None,
-#                 wall_colour: str = WALL_COLOURS[0]) -> str:
-#    """Return the maze as a coloured ASCII string."""
-#    path_cells = set(path) if path else set()
-#
-#    def wall(text: str) -> str:
-#        return f"{wall_colour}{text}{RESET}"
-#
-#    lines = []
-#
-#    # Top border: north walls of the first row
-#    top = wall("+")
-#    for _ in range(maze.width):
-#        top += wall("---") + wall("+")
-#    lines.append(top)
-#
-#    for y in range(maze.height):
-#        middle = wall("|") # west muur van maze
-#        bottom = wall("+") # west muur van maze
-#
-#        for x in range(maze.width):
-#            cell = maze.grid[y][x]
-#            content = _cell_content(maze, x, y, path_cells) # voor speciale
-#            # tekens / kleuren (pattern, entry, exit, path)
-#
-#            # East wall right of the cell
-#            middle += content + (wall("|") if cell["walls"]["E"] else " ")
-#            # South wall below the cell
-#            bottom += ((wall("---") if cell["walls"]["S"] else "   ")
-#                        + wall("+"))
-#        lines.append(middle) # append per row, middle = grote string
-#        lines.append(bottom) # append per row, bottom = grote string
-#        # 2 lines per cel
-#
-#    return "\n".join(lines) #maze = lange string gevuld met strings en kleurcodes
-
 def render_ascii(maze: MazeGenerator,                # andere versie
                  path: list[Position] | None = None,
                  wall_colour: str = WALL_COLOURS[0]) -> str:

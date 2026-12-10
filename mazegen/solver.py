@@ -35,8 +35,8 @@ def solve(grid: Grid, entry: Position, exit_: Position) -> list[Position] | None
 
     Returns
     -------
-    list[Position] | None
-        list[tuple[int, int]] | None
+    list[Position] or None
+        list[tuple[int, int]] or None
         The shortest path (in coordinates) or None if no path is found.
 
     Notes

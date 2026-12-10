@@ -18,7 +18,8 @@ def remove_dead_ends(grid: Grid, rng: random.Random,
     rng : random.Random
         Random number generator used to decide which candidate's wall to open.
         Candidates are not `blocked` and inside the `grid`.
-    blocked : set[Position], set[tuple[int, int]]
+    blocked : set[Position]
+        set[tuple[int, int]]
         Set of `blocked` cells (the 42 pattern).
     """
     dead_ends = [ # dead_ends set van tuples (coordinaten)

@@ -8,7 +8,7 @@ from .grid import Grid, Position, get_neighbours, remove_wall
 # hierdoor onstaan er geen loops
 def carve_perfect_maze(grid: Grid, entry: Position, rng: random.Random, # BEZIG
                        blocked: set[Position]) -> None:
-    """Creates a perfect maze out of a fresh grid.
+    """Create a perfect maze out of a fresh grid.
 
     Mark the 42 pattern as visited so we never enter it.
     We keep a list of cells, this is the trail. We start creating the trail at

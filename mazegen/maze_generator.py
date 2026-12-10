@@ -75,7 +75,7 @@ class MazeGenerator:
         Raises
         ------
         ValueError
-            When an argument is not of the right type.
+            If an argument is not of the right type.
         """
         if not isinstance(width, int):
             raise ValueError("Width must be an integer")
@@ -117,7 +117,7 @@ class MazeGenerator:
         Raises
         ------
         ValueError
-            When a value is suitable for this maze.
+            If a value is suitable for this maze.
         """
         if width < 1 or height < 1:
             raise ValueError("Maze dimentions must be positive")
@@ -144,7 +144,7 @@ class MazeGenerator:
         -------
         Grid
             list[list[dict[str, Any]]]
-            The maze that we just generated.
+            The maze that was just generated.
         """
         self.grid = create_grid(self.width, self.height) # nodig voor regenerate, maak verse grid
         self.pattern_cells = create_42(

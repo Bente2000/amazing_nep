@@ -11,7 +11,7 @@ PATTERN_42 = (
     "..X.X..",
     "..X.XXX",
 )
-"""tuple[str, ...] : The pattern formed by 5 strings of 7 characters.
+"""tuple[str, ...] : The pattern formed by five strings of seven characters.
 """
 
 

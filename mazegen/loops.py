@@ -8,7 +8,7 @@ from .open_areas import try_remove_wall
 
 def ensure_min_loops(grid: Grid, rng: random.Random,
                      blocked: set[Position]) -> None:
-    """Make sure there are at least 2 loops.
+    """Make sure there are at least two loops.
 
     Parameters
     ----------
@@ -17,7 +17,8 @@ def ensure_min_loops(grid: Grid, rng: random.Random,
         2D-array of cells with their `"walls"` and `"visited"` information.
     rng : random.Random
         Pass over a generator with the correct seed.
-    blocked : set[Position], set[tuple[int, int]]
+    blocked : set[Position]
+        set[tuple[int, int]]
         Set of `blocked` cells (the 42 pattern).
     """
     loops = count_loops(grid, blocked)

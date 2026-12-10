@@ -1,4 +1,4 @@
-"""Write a maze and it's shortest solution to the output file.
+"""Write a maze and its shortest solution to the output file.
 """
 
 
@@ -7,10 +7,6 @@ from mazegen.grid import Grid, Position
 # Bit value of each wall: a closed wall sets its bit to 1
 WALL_BITS = {"N": 1, "E": 2, "S": 4, "W": 8}
 """Every value, when set to True, represents a closed wall in that direction.
-
-Example
--------
-
 """
 
 # Step between two neighbouring cells -> direction letter

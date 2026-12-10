@@ -1,10 +1,10 @@
 """Let Python treat the current directory as a package by including this file.
 
 This package is a class that can create a reusable maze generator.
-When using the generator, Python runs __innit__.py the first time you import
+When using the generator, Python runs `__innit__.py` the first time you import
 something from the mazegen folder.
 
-Having __all__ set to `MazeGenerator` makes it so that you just import the
+Having `__all__` set to `MazeGenerator` makes it so that you just import the
 MazeGenerator class when importing the package (instead of all the other
 modules as well).
 

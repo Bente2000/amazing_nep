@@ -7,7 +7,7 @@ from config_values import ConfigError, parse_int, parse_bool, parse_coordinates
 # dataclass decorator uses __init__ and sets __repr__ to print class nicely
 @dataclass(frozen=True) # frozen dataclasses don't have their values changed
 class Config:
-    """Used to store the mandatory keys found in the config file.
+    """Store the mandatory keys found in the config file.
 
     Attributes
     ----------
@@ -23,7 +23,7 @@ class Config:
         Stores the shortest found path in hexadecimals.
     perfect : bool
         When True there is one solution, when False there is multiple (pacman style).
-    seed : int | None
+    seed : int or None
         The seed of the maze or when None, a random maze will be generated.
     """
     width: int
@@ -84,7 +84,7 @@ def build_config(config_path: str) -> Config:
 
 
 def read_config(config_path: str) -> dict[str, str]: # returns raw file as dict
-    """
+    """Read the raw config.txt file.
 
     Parameters
     ----------
@@ -100,7 +100,7 @@ def read_config(config_path: str) -> dict[str, str]: # returns raw file as dict
     ------
     ConfigError
         If a key, value or seperator is missing.
-        If duplicate key is found.
+        If a duplicate key is found.
         If the config file can't be found or read.
     """
     maze_data: dict[str, str] = {} # initialize empty dict
